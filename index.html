@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xem cảnh pha phin 3D, xoay túi cà phê Mộc Rang Phát Tài 360° và thử bốn mẫu bao bì.">
+  <title>MỘC RANG PHÁT TÀI — Trải nghiệm cà phê 3D</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/playfair-display-vi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="showroom.css">
+  <script src="app.js" defer></script>
+  <script src="phin-scene.js" defer></script>
+  <script src="showroom.js" defer></script>
+</head>
+<body id="dau-trang">
+  <a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+  <header class="header" id="dau-trang-site">
+    <div class="shell header__inner">
+      <a class="wordmark" href="#dau-trang">MỘC RANG PHÁT TÀI</a>
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <a href="#ca-phe">Cà phê</a>
+        <a href="#cach-pha">Cách pha</a>
+        <a href="thuong-ca.html">Thưởng Cà</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+      <div class="header__actions">
+        <button class="button button--outline menu-toggle" type="button" aria-controls="menu-mobile" aria-expanded="false" hidden>Menu</button>
+        <button class="button button--dark cart-toggle" type="button" data-open-cart aria-haspopup="dialog" hidden>
+          <span>Giỏ<span class="cart-toggle__wide"> hàng</span></span><span data-cart-count>(0)</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-mobile shell" id="menu-mobile" aria-label="Điều hướng mobile" hidden>
+      <a href="#ca-phe">Cà phê</a>
+      <a href="#cach-pha">Cách pha</a>
+      <a href="thuong-ca.html">Thưởng Cà</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+    <section class="hero hero--showroom" aria-labelledby="tieu-de">
+      <div class="shell hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Cà phê rang Việt Nam</p>
+          <h1 id="tieu-de">Rang mộc.<br><span>Vị đậm.</span></h1>
+          <p class="hero__lead">Cà phê hạt và bột rang cho ly cà phê mỗi ngày.</p>
+          <a class="button button--primary hero__cta" href="#ca-phe">Khám phá cà phê</a>
+        </div>
+        <div class="pack-showroom" id="pack-showroom" tabindex="-1" role="group" aria-label="Pha phin và bao bì 3D">
+          <div class="pack-stage" id="pack-stage" data-mode="photo">
+            <picture class="pack-preview" aria-hidden="true">
+              <source media="(min-width: 1100px)" srcset="assets/images/phin-preview-1440.webp">
+              <img src="assets/images/phin-preview-390.webp" width="340" height="278" alt="" fetchpriority="high">
+            </picture>
+            <picture class="pack-fallback" id="pack-fallback" hidden>
+              <source type="image/webp" srcset="assets/images/hero-400.webp 400w, assets/images/hero-640.webp 640w, assets/images/hero-800.webp 800w, assets/images/hero-1152.webp 1152w" sizes="(min-width: 1312px) 676px, (min-width: 1120px) calc(59vw - 96px), (min-width: 720px) calc(56vw - 38px), calc(100vw - 48px)">
+              <img src="assets/images/hero-640.jpg" srcset="assets/images/hero-400.jpg 400w, assets/images/hero-640.jpg 640w, assets/images/hero-800.jpg 800w, assets/images/hero-1152.jpg 1152w" sizes="(min-width: 1312px) 676px, (min-width: 1120px) calc(59vw - 96px), (min-width: 720px) calc(56vw - 38px), calc(100vw - 48px)" width="1152" height="1043" alt="Phin inox trên ly cà phê, bên cạnh hạt cà phê rang trên nền đá tối" loading="lazy">
+            </picture>
+            <canvas class="pack-canvas" id="pack-canvas" width="676" height="550" aria-hidden="true" hidden></canvas>
+            <button class="button pack-stage__start" id="pack-start" type="button" aria-controls="pack-canvas pack-rotation" hidden>Thử lại cảnh 3D</button>
+          </div>
+          <div class="pack-rotation" id="pack-rotation" role="group" aria-label="Điều khiển cảnh 3D" hidden>
+            <p>Kéo ngang để xoay túi</p>
+            <button id="pack-backward" type="button" aria-label="Xoay túi sang trái">Trái</button>
+            <button id="pack-reset" type="button">Mặt trước</button>
+            <button id="pack-forward" type="button" aria-label="Xoay túi sang phải">Phải</button>
+          </div>
+          <div class="pack-panel">
+            <div class="pack-options" role="group" aria-label="Chọn bao bì cà phê">
+              <button class="pack-option" data-pack="arabica" type="button" aria-pressed="true"><span class="pack-option__color" aria-hidden="true"></span>Arabica Êm</button>
+              <button class="pack-option" data-pack="robusta" type="button" aria-pressed="false"><span class="pack-option__color" aria-hidden="true"></span>Robusta Đậm</button>
+              <button class="pack-option" data-pack="blend" type="button" aria-pressed="false"><span class="pack-option__color" aria-hidden="true"></span>Phối Rang Mộc</button>
+              <button class="pack-option" data-pack="decaf" type="button" aria-pressed="false"><span class="pack-option__color" aria-hidden="true"></span>Arabica Decaf</button>
+            </div>
+            <div class="pack-detail">
+              <div>
+                <p class="pack-detail__name" id="pack-name">Arabica Êm</p>
+                <p class="pack-detail__notes" id="pack-notes">Hương hoa · Pha lọc</p>
+              </div>
+              <div class="pack-detail__purchase">
+                <data class="pack-detail__price" id="pack-price" value="189000">189.000&nbsp;₫</data>
+                <button class="button pack-detail__buy" id="pack-buy" type="button" hidden>Thêm vào giỏ</button>
+              </div>
+            </div>
+            <p class="pack-status" id="pack-status" role="status" aria-atomic="true"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="brew-strip">Pha phin <span aria-hidden="true">·</span> Pha máy <span aria-hidden="true">·</span> Pha lọc</p>
+
+    <section class="catalog" id="ca-phe" tabindex="-1" aria-labelledby="danh-muc">
+      <div class="shell">
+        <h2 id="danh-muc">Chọn vị của bạn</h2>
+        <p class="section-lead">Xem hương vị, cách pha và giá từng gói.</p>
+        <div class="product-grid">
+      <article class="product" data-product="arabica">
+        <picture class="product__photo">
+          <source type="image/webp" srcset="assets/images/arabica-176.webp 176w, assets/images/arabica-352.webp 352w, assets/images/arabica-512.webp 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)">
+          <img src="assets/images/arabica-352.jpg" srcset="assets/images/arabica-176.jpg 176w, assets/images/arabica-352.jpg 352w, assets/images/arabica-512.jpg 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)" width="512" height="512" alt="Túi cà phê Arabica Êm màu kem" loading="lazy" decoding="async">
+        </picture>
+        <div class="product__body">
+          <h3>Arabica Êm</h3>
+          <p class="product__notes">Hương hoa · Pha lọc</p>
+          <data class="product__price" value="189000">189.000 ₫</data>
+          <button class="button button--outline product__add" type="button" data-add>Thêm vào giỏ<span class="visually-hidden"> · Arabica Êm</span></button>
+          <button class="button product__view" type="button" data-show-pack="arabica" hidden>Xem 3D<span class="visually-hidden"> · Arabica Êm</span></button>
+        </div>
+      </article>
+      <article class="product" id="robusta-dam" data-product="robusta" tabindex="-1">
+        <picture class="product__photo">
+          <source type="image/webp" srcset="assets/images/robusta-176.webp 176w, assets/images/robusta-352.webp 352w, assets/images/robusta-512.webp 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)">
+          <img src="assets/images/robusta-352.jpg" srcset="assets/images/robusta-176.jpg 176w, assets/images/robusta-352.jpg 352w, assets/images/robusta-512.jpg 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)" width="512" height="512" alt="Túi cà phê Robusta Đậm màu nâu espresso" loading="lazy" decoding="async">
+        </picture>
+        <div class="product__body">
+          <h3>Robusta Đậm</h3>
+          <p class="product__notes">Ca cao · Pha phin</p>
+          <data class="product__price" value="149000">149.000 ₫</data>
+          <button class="button button--outline product__add" type="button" data-add>Thêm vào giỏ<span class="visually-hidden"> · Robusta Đậm</span></button>
+          <button class="button product__view" type="button" data-show-pack="robusta" hidden>Xem 3D<span class="visually-hidden"> · Robusta Đậm</span></button>
+        </div>
+      </article>
+      <article class="product" data-product="blend">
+        <picture class="product__photo">
+          <source type="image/webp" srcset="assets/images/blend-176.webp 176w, assets/images/blend-352.webp 352w, assets/images/blend-512.webp 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)">
+          <img src="assets/images/blend-352.jpg" srcset="assets/images/blend-176.jpg 176w, assets/images/blend-352.jpg 352w, assets/images/blend-512.jpg 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)" width="512" height="512" alt="Túi cà phê Phối Rang Mộc màu đất nung" loading="lazy" decoding="async">
+        </picture>
+        <div class="product__body">
+          <h3>Phối Rang Mộc</h3>
+          <p class="product__notes">Caramel · Pha máy</p>
+          <data class="product__price" value="169000">169.000 ₫</data>
+          <button class="button button--outline product__add" type="button" data-add>Thêm vào giỏ<span class="visually-hidden"> · Phối Rang Mộc</span></button>
+          <button class="button product__view" type="button" data-show-pack="blend" hidden>Xem 3D<span class="visually-hidden"> · Phối Rang Mộc</span></button>
+        </div>
+      </article>
+      <article class="product" data-product="decaf">
+        <picture class="product__photo">
+          <source type="image/webp" srcset="assets/images/decaf-176.webp 176w, assets/images/decaf-352.webp 352w, assets/images/decaf-512.webp 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)">
+          <img src="assets/images/decaf-352.jpg" srcset="assets/images/decaf-176.jpg 176w, assets/images/decaf-352.jpg 352w, assets/images/decaf-512.jpg 512w" sizes="(min-width: 1312px) 286px, (min-width: 1120px) calc((100vw - 168px) / 4), (min-width: 720px) calc((100vw - 88px) / 2), calc((100vw - 64px) / 2)" width="512" height="512" alt="Túi cà phê Arabica Decaf màu nâu ô liu" loading="lazy" decoding="async">
+        </picture>
+        <div class="product__body">
+          <h3>Arabica Decaf</h3>
+          <p class="product__notes">Hạt dẻ · Pha lọc</p>
+          <data class="product__price" value="219000">219.000 ₫</data>
+          <button class="button button--outline product__add" type="button" data-add>Thêm vào giỏ<span class="visually-hidden"> · Arabica Decaf</span></button>
+          <button class="button product__view" type="button" data-show-pack="decaf" hidden>Xem 3D<span class="visually-hidden"> · Arabica Decaf</span></button>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="cach-pha" tabindex="-1" aria-labelledby="huong-dan">
+      <div class="shell">
+        <h2 id="huong-dan">Pha theo gu của bạn</h2>
+        <div class="guide-grid">
+          <article><h3>Pha phin</h3><p>Chọn Robusta nếu thích vị đậm, hợp sữa đặc.</p><a class="guide__recipe" href="thuong-ca.html">Xem cách pha cà phê sữa <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Pha máy</h3><p>Thử Phối Rang Mộc nếu thích vị caramel.</p></article>
+          <article><h3>Pha lọc</h3><p>Chọn Arabica nếu thích hương hoa nhẹ.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="hoi-dap" tabindex="-1" aria-labelledby="tieu-de-hoi-dap">
+      <div class="shell">
+        <h2 id="tieu-de-hoi-dap">Câu hỏi thường gặp</h2>
+        <div class="faq__list">
+          <details><summary>Chọn hạt hay bột?</summary><p>Chọn hạt nếu có máy xay và muốn điều chỉnh độ mịn. Chọn bột nếu muốn pha ngay.</p></details>
+          <details><summary>Bảo quản cà phê thế nào?</summary><p>Đóng kín túi sau khi mở và để ở nơi khô, mát, tránh ánh nắng trực tiếp.</p></details>
+          <details><summary>Một gói nặng bao nhiêu?</summary><p>Mỗi gói trong danh mục có khối lượng 250 g.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <a class="wordmark" href="#dau-trang">MỘC RANG PHÁT TÀI</a>
+      <nav class="footer__links" aria-label="Điều hướng cuối trang">
+        <a href="#ca-phe">Cà phê</a><a href="#cach-pha">Cách pha</a><a href="thuong-ca.html">Thưởng Cà</a><a href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="cart" id="gio-hang" aria-labelledby="gio-tieu-de">
+    <div class="cart__inner">
+      <div class="cart__header">
+        <h2 id="gio-tieu-de">Giỏ hàng</h2>
+        <button type="button" class="button button--outline" data-close-cart autofocus>Đóng</button>
+      </div>
+      <p class="cart__notice" role="status" aria-atomic="true"></p>
+      <div class="cart__empty" hidden>
+        <p><strong>Giỏ của bạn đang trống.</strong></p>
+        <p>Khám phá cà phê để chọn gói đầu tiên.</p>
+      </div>
+      <ul class="cart__items" aria-label="Sản phẩm trong giỏ"></ul>
+      <p class="cart__summary" hidden><strong>Tạm tính</strong><output aria-label="Tạm tính" aria-live="off"></output></p>
+      <button class="button button--primary cart__continue" type="button" data-continue>Tiếp tục xem cà phê</button>
+    </div>
+  </dialog>
+
+  <template id="cart-item">
+    <li class="cart-item">
+      <div class="cart-item__product">
+        <h3></h3><p class="cart-item__price"></p>
+      </div>
+      <div class="cart-item__actions">
+        <div class="quantity">
+          <button class="button button--outline" type="button" data-action="decrease">−</button>
+          <span class="quantity__value"></span>
+          <button class="button button--outline" type="button" data-action="increase">+</button>
+        </div>
+        <button class="cart-item__remove" type="button" data-action="remove">Xóa</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

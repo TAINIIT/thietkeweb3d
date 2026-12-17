@@ -1,0 +1,10 @@
+MỘC RANG PHÁT TÀI — THƯỞNG CÀ
+Đồ án cuối kỳ · Nhóm 6
+
+1. Giải nén ZIP. Mở index.html, vào Menu nếu màn hình hẹp, rồi chọn Thưởng Cà.
+2. Cuộn lần lượt qua sáu cảnh. Ở bước Pha phin, cuộn chậm để thấy giọt rơi và gợn trong ly. Trang dùng ảnh lưu sẵn và chạy cục bộ.
+3. Mở báo cáo Word, PDF hoặc PowerPoint bảo vệ trong ho-so. Ảnh kiểm thử và Lighthouse của trang Thưởng Cà nằm trong minh-chung.
+4. Mở thiet-ke-anh/hero.psd để xem layer mask và Levels của Bài 3, Bài 4. Thư mục này còn có ảnh chụp gốc và ảnh trước/sau.
+5. Nhập thiet-ke-figma/Moc-Rang-Phat-Tai-Thuong-Ca.fig vào Figma để mở sáu bảng ở 390, 768 và 1440 px. Thiết kế trang chủ 3D và các bảng SVG cũng nằm trong thư mục này.
+
+Nguồn ảnh, phông và công cụ được ghi trong nguon-anh.txt.

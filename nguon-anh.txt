@@ -1,0 +1,28 @@
+MỘC RANG PHÁT TÀI — NGUỒN ẢNH, PHÔNG VÀ AI
+
+Ảnh dùng trong bản web
+- Ảnh banner Bài 3 và Bài 4 ghép từ hai ảnh chụp trên Pexels. Phin và ly do Mikhail Nilov chụp. Nền đá và hạt cà phê do Navid Sohrabi chụp. Các bước gồm tách nền bằng mask, lật và cắt khung ảnh nền, thêm bóng tiếp xúc và cân sáng/màu bằng Levels. Bản 3D dùng cảnh WebGL. Khi WebGL không khả dụng, website hiển thị ảnh bao bì của sản phẩm đang chọn.
+  https://www.pexels.com/photo/coffee-being-brewed-in-a-glass-6932376/
+  https://www.pexels.com/photo/coffee-beans-on-a-counter-top-16682441/
+  https://www.pexels.com/license/
+- arabica, robusta, blend, decaf: ảnh minh họa bao bì tạo bằng OpenAI ImageGen cho mockup Figma. Giá và thông tin sản phẩm là dữ liệu mẫu của đồ án.
+- Các tệp WebP và JPEG trong assets/images được xuất từ ảnh tương ứng ở nhiều độ rộng. Ảnh chụp gốc, bản trước/sau và PSD có layer nằm trong thiet-ke-anh.
+- assets/favicon.svg: biểu tượng chữ M vẽ cho thương hiệu đồ án.
+
+Phông chữ (SIL Open Font License)
+- Playfair Display, Claus Eggers Sørensen. https://github.com/google/fonts/tree/main/ofl/playfairdisplay
+- Inter, Rasmus Andersson và The Inter Project Authors. https://github.com/google/fonts/tree/main/ofl/inter
+- Bản quyền và giấy phép đi kèm trong assets/fonts.
+
+Thư viện và cảnh 3D
+- Three.js r187, commit 8407ba1. https://github.com/mrdoob/three.js
+- Bundle dùng trong website và giấy phép MIT nằm tại vendor/three.runtime.js và vendor/three.LICENSE.txt.
+- Mô hình túi, phin và ly cùng họa tiết bao bì dựng bằng mã và Canvas. Ảnh storyboard và Figma của bản 3D dùng khung hình render từ chính cảnh WebGL của dự án. Ảnh minh chứng website lấy trực tiếp từ trình duyệt.
+- assets/images/phin-preview-390.webp (340 × 278 px) và assets/images/phin-preview-1440.webp (675 × 483 px) xuất sang WebP từ hai khung hình chụp trực tiếp cảnh Three.js của dự án ở độ rộng 390 và 1440 px. Website hiển thị các ảnh này trong lúc cảnh WebGL tương tác khởi tạo.
+
+Template và hỗ trợ AI
+- HTML, CSS và JavaScript triển khai riêng theo mockup Figma của đồ án. Mẫu bìa báo cáo do Đại học Phú Xuân cung cấp.
+- Nhóm 6 chốt thương hiệu, đề tài, kỹ thuật Bài 3/Bài 4/Bài 8 và N8/N1/N4. Codex hỗ trợ dựng thiết kế, tạo mask và PSD từ ảnh chụp, viết mã, kiểm thử và biên soạn hồ sơ. ImageGen hỗ trợ minh họa bốn bao bì. Bảng phân công trong báo cáo ghi rõ phạm vi phụ trách của từng thành viên.
+- Trang Thưởng Cà (assets/thuong-ca/layers/): tách lớp trung cảnh z-mid bằng mô hình mã nguồn mở BiRefNet (rembg birefnet-general-lite), vẽ bù nền z-scene bằng SimpleLaMa (CPU), kết hợp 4 lớp tiền cảnh z-near xử lý kênh alpha và xuất 4K/1280p WebP qua layer_pipeline.mjs (nano-banana-parallax).
+- Bản sáu cảnh bổ sung 10 ảnh minh họa tạo bằng OpenAI ImageGen. Hai cảnh ủ và thêm đá lưu với tiền tố s2b và s3b, mỗi cảnh có scene, mid và near. wipe-column và wipe-leaves minh họa cột gỗ và tán lá chuyển cảnh. s1-mid-kettle lưu đĩa hạt Robusta, s4-mid-lotus lưu chi tiết hoa sen. Codex căn khung, tạo mask cho cột gỗ, xuất nền bằng export-base và làm sạch alpha bằng clean-rgba qua Nano Banana Parallax của Google Demolab. Mỗi tài sản có WebP 3840 × 2160 và 1280 × 720. https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax
+

@@ -1,0 +1,7 @@
+*.zip
+node_modules/
+tools/demolab/
+.env
+.env.*
+Thumbs.db
+.DS_Store

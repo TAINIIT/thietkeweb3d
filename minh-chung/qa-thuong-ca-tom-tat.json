@@ -1,0 +1,94 @@
+{
+  "runner": "Demolab nano-banana-parallax/qa_capture.mjs",
+  "captures": 46,
+  "contrast_passed": 12,
+  "contrast_total": 12,
+  "page_errors": 0,
+  "passed": true,
+  "contrast": [
+    {
+      "tag": "qa_1610_p0_000",
+      "viewport": "1440x900",
+      "p": 0,
+      "passed": true,
+      "regionCount": 4
+    },
+    {
+      "tag": "qa_1610_p0_255",
+      "viewport": "1440x900",
+      "p": 0.255,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_1610_p0_415",
+      "viewport": "1440x900",
+      "p": 0.415,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_1610_p0_542",
+      "viewport": "1440x900",
+      "p": 0.542,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_1610_p0_750",
+      "viewport": "1440x900",
+      "p": 0.75,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_1610_p0_950",
+      "viewport": "1440x900",
+      "p": 0.95,
+      "passed": true,
+      "regionCount": 6
+    },
+    {
+      "tag": "qa_169_p0_000",
+      "viewport": "1366x768",
+      "p": 0,
+      "passed": true,
+      "regionCount": 4
+    },
+    {
+      "tag": "qa_169_p0_255",
+      "viewport": "1366x768",
+      "p": 0.255,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_169_p0_415",
+      "viewport": "1366x768",
+      "p": 0.415,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_169_p0_542",
+      "viewport": "1366x768",
+      "p": 0.542,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_169_p0_750",
+      "viewport": "1366x768",
+      "p": 0.75,
+      "passed": true,
+      "regionCount": 5
+    },
+    {
+      "tag": "qa_169_p0_950",
+      "viewport": "1366x768",
+      "p": 0.95,
+      "passed": true,
+      "regionCount": 6
+    }
+  ]
+}
